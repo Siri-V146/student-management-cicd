@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Simple student management dashboard"><title>Student Management System</title>
+<link rel="stylesheet" href="style.css"><script src="app.js" defer></script></head>
+<body><header class="topbar"><div><p class="eyebrow">COLLEGE ADMINISTRATION</p><h1>Student Management System</h1></div><span class="status">● Local demo</span></header>
+<main class="container"><section class="welcome"><div><p class="eyebrow">OVERVIEW</p><h2>Student dashboard</h2><p>Manage student records in one place.</p></div><button id="add-toggle" class="primary">＋ Add student</button></section>
+<section class="stats"><article class="stat-card"><span>Total students</span><strong id="total-count">0</strong></article><article class="stat-card"><span>Departments</span><strong id="department-count">0</strong></article><article class="stat-card"><span>Semester 5 students</span><strong id="semester-count">0</strong></article></section>
+<section id="form-panel" class="panel hidden"><div class="panel-heading"><h3 id="form-title">Add student</h3><button id="cancel-edit" class="text-button" type="button">Close</button></div>
+<form id="student-form"><input type="hidden" id="record-id"><div class="form-grid">
+<label>Student ID<input id="student-id" required maxlength="20" placeholder="STU001"></label><label>Full name<input id="student-name" required maxlength="80" placeholder="Asha Kumar"></label>
+<label>USN / Roll number<input id="student-usn" required maxlength="30" placeholder="1AB23IS001"></label>
+<label>Department<select id="student-department" required><option value="">Choose department</option><option>ISE</option><option>CSE</option><option>ECE</option><option>ME</option><option>CIVIL</option></select></label>
+<label>Semester<select id="student-semester" required><option value="">Choose semester</option><option>1</option><option>2</option><option>3</option><option>4</option><option>5</option><option>6</option><option>7</option><option>8</option></select></label>
+<label>Email<input id="student-email" type="email" required maxlength="120" placeholder="asha@example.com"></label></div><p id="form-message" class="message" role="status"></p><button class="primary" type="submit">Save student</button></form></section>
+<section class="panel"><div class="panel-heading records-heading"><div><h3>Student records</h3><p>Search, update or remove records.</p></div><input id="search" class="search" type="search" placeholder="Search name, ID or department" aria-label="Search students"></div>
+<div class="table-wrap"><table><thead><tr><th>Student ID</th><th>Name</th><th>USN</th><th>Department</th><th>Semester</th><th>Email</th><th>Actions</th></tr></thead><tbody id="student-list"></tbody></table></div>
+<p id="empty-state" class="empty">No student records yet. Select “Add student” to create one.</p></section>
+<p class="footnote">Demo only: records are stored in this browser using localStorage. Do not enter real sensitive student data.</p></main><div id="toast" class="toast" role="status" aria-live="polite"></div></body></html>
