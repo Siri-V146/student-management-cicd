@@ -18,7 +18,7 @@ pipeline {
         stage('Validate and Test') {
             steps {
                 bat '''
-                    python -m unittest discover -s tests -v
+                    "C:\\Users\\Ganesha\\AppData\\Local\\Programs\\Python\\Python314\\python.exe" -m unittest discover -s tests -v
 
                     if not exist index.html exit /b 1
                     if not exist style.css exit /b 1
